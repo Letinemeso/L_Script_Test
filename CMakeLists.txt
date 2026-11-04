@@ -18,6 +18,8 @@ set(CMAKE_CXX_FLAGS_DEBUG "${CMAKE_CXX_FLAGS_DEBUG} -DL_DEBUG")
 
 if(MSVC)
     add_compile_options(/bigobj)
+    add_compile_options(/Zc:preprocessor)
+    # target_compile_options(L_Script_Test PRIVATE )
 endif(MSVC)
 
 add_executable(L_Script_Test ${Sources} Main.cpp)

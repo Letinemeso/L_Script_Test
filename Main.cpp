@@ -4,14 +4,15 @@
 
 #include <pybind11/embed.h>
 
-
+#include <L_Script/Debug/Variable_Instance_Counter.h>
 #include <Python_Script/Python_Script_Engine.h>
-
 
 
 int main()
 {
     srand(time(nullptr));
+
+    L_CREATE_LOG_LEVEL(LScript::Variable_Instance_Counter::Log_Level);
 
     LV::Object_Constructor object_constructor;
 
@@ -27,6 +28,13 @@ int main()
     test->test();
 
     delete test;
+
+    std::cout << "instances left: " << LScript::Variable_Instance_Counter::instance().counter() << std::endl;
+
+    for(LScript::Variable_Instance_Counter::Pointers_Map::Const_Iterator it = LScript::Variable_Instance_Counter::instance().registered_variables().iterator(); !it.end_reached(); ++it)
+    {
+        std::cout << "Lost variable id: " << *it << std::endl;
+    }
 
     return 0;
 }

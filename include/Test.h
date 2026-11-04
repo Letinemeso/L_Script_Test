@@ -9,7 +9,7 @@
 
 #include <L_Script/L_Script.h>
 #include <L_Script/Script_Details/Operations/Custom_Operation.h>
-#include <L_Script/Integrated_Functions.h>
+#include <L_Script/Builtins_Controller.h>
 #include <Scriptable_Functions_Registration.h>
 
 class Test_2
@@ -57,6 +57,11 @@ public:
     }
 
     std::string& get_string()
+    {
+        return m_string;
+    }
+
+    std::string get_string_const() const
     {
         return m_string;
     }
