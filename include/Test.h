@@ -12,20 +12,6 @@
 #include <L_Script/Builtins_Controller.h>
 #include <Scriptable_Functions_Registration.h>
 
-class Test_2
-{
-public:
-    void print_stuff()
-    {
-        std::cout << "Test_2 prints stuff" << std::endl;
-    }
-
-    Test_2()
-    {
-
-    }
-};
-
 
 class Test : public LV::Variable_Base
 {
@@ -37,9 +23,6 @@ public:
     CHILDS_END
 
     OVERRIDE_ON_VALUES_ASSIGNED
-
-private:
-    Test_2 m_test;
 
 private:
     std::string m_string = "default";

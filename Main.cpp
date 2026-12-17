@@ -26,6 +26,7 @@ int main()
     Test* test = (Test*)object_constructor.construct(reader.get_stub("Test_Test"));
 
     test->test();
+    test->test();
 
     delete test;
 
